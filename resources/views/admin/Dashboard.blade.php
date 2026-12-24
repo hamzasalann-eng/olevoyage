@@ -1,5 +1,6 @@
 @extends('admin.htmladmin')
 @section('content')
+<a class="btn btn-primary" href="/gestion/guides">Gérer les guides</a>
 
 <!--Loader-->
 <div id="global-loader" class="bg-primary">
@@ -123,7 +124,7 @@ Profitez de votre voyage avec bonheur</h4>
                                     <div class="d-flex align-items-center border-bottom px-4 py-3">
                                         <div class="d-flex support-service2">
                                          <img style="width: 20%" src="{{asset("olevoyage/public/images/$value->bannerimage")}}" alt="" loading="lazy">
-                                            <a  href="{{route('detail',['nom'=>$value->titre_url])}}"> <p style="marging-left:10%" class="fs-16 mt-3 mb-0">{{$value->titre}}</p></a>
+                                            <a  href="{{$value->chemin()}}"> <p style="marging-left:10%" class="fs-16 mt-3 mb-0">{{$value->titre}}</p></a>
                                         </div>
                                         <div class="ml-auto">
                                             

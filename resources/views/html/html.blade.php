@@ -1,20 +1,16 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="fr" dir="ltr">
 	<head>
 		<!-- META DATA -->
 	<!-- META DATA -->
 		<meta charset="UTF-8">
 		<meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0'>
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="description" content="Agence de voyages Casablanca : Séjours à petits prix - Olé Voyages">
-        <meta property="og:type" content="article"/>
-        <meta property="og:url" content="olevoyages.ma"/>
+@include('html.seo')
 			   <!-- facebook pixel -->
 		<meta name="facebook-domain-verification" content="hjmwheyhwbi2l0e1gehsetyjkghtvh" />
 
 		<meta name="author" content="Agence de voyages Casablanca">
-		<meta name="keywords" content="Agence de voyages Casablanca : Séjours à petits prix - Olé Voyages">
-        <link rel="icon" href="favicon.ico" type="image/x-icon">
         <link rel="shortcut icon" type="image/x-icon" href="/assets/images/brand/logoolenew.jpeg">
 
 
@@ -23,26 +19,12 @@
 
 		<link rel="shortcut icon" type="image/x-icon" href="/assets/images/brand/logoolenew.jpeg">
 
-    <!-- Open Graph meta tags (for Facebook, WhatsApp, Instagram) -->
-    <meta property="og:title" content="Agence de voyages Casablanca : Séjours à petits prix - Olé Voyages" />
-    <meta property="og:description" content="Agence de voyages Casablanca : Séjours à petits prix - Olé Voyages" />
-    <meta property="og:image" content="https://www.olevoyages.ma/assets/images/brand/logoolenew.jpeg" />
-    <meta property="og:url" content="https://www.olevoyages.ma/" />
-    <meta property="og:type" content="website" />
-
-    <!-- Twitter Card meta tags (as a fallback, not used by Instagram) -->
-    <meta name="twitter:card" content="Agence de voyages Casablanca">
-    <meta name="twitter:title" content="Agence de voyages Casablanca : Séjours à petits prix - Olé Voyages">
-    <meta name="twitter:description" content="Agence de voyages Casablanca : Séjours à petits prix - Olé Voyages">
-    <meta name="twitter:image" content="https://www.yoursite.com/assets/images/brand/logoolenew.jpeg">
 
 		{{-- osm code end--}}
 
 
 		
 
-		<!-- Title -->
-		<title>Agence de voyages Casablanca</title>
 		<!-- Bootstrap Css -->
 		<link href="{{asset('assets/plugins/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet" />
 
@@ -67,33 +49,6 @@
   <link href='https://fonts.googleapis.com/css?family=Exo' rel='stylesheet'>
 
 
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '654231552447857');
-fbq('track', 'PageView');
-</script>
-
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=654231552447857&ev=PageView&noscript=1"
-/></noscript>
-
-<!-- End Meta Pixel Code -->
-
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KNT3W9B');</script>
-<!-- End Google Tag Manager -->
         
         
 
@@ -101,13 +56,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<body >
     @yield ('content')
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNT3W9B"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
-
-	</body>
+@include('html.mesure')
 <!--Footer Section-->
 
 		<!-- Back to top -->
@@ -185,5 +134,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		
 
 
+<a aria-label="Contacter Olé Voyages sur WhatsApp" href="https://wa.me/212661924816?text=Bonjour%2C%20je%20souhaite%20des%20informations"
+style="position:fixed;bottom:calc(76px + env(safe-area-inset-bottom, 0px));left:20px;z-index:1031;border-radius:50%;background:#128c51;color:white;display:grid;place-items:center;width:56px;height:56px;font-size:32px;box-shadow:0 3px 10px #0003"><i class="fa fa-whatsapp"></i></a>
+</body>
 </html>
-		
+

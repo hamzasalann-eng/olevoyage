@@ -1,7 +1,7 @@
 @extends('html.html')
 @section('content')
 
-@include('html.header',['nom'=>"Détail",'urlnom'=>'détail','pays'=>App\Pays::all()])
+@include('html.header',['nom'=>$heading,'urlnom'=>$heading,'pays'=>App\Pays::all()])
 <!--Section-->
 <style media="screen">
 	.tablemobil{
@@ -59,8 +59,10 @@ width: 425px !important;
 									<a href="#" class="text-dark"><h3>{{$voyageorganiser->titre}}</h3></a>
 									<div class=" d-flex">
 										<ul class="d-flex mb-0">
-											<li class="mr-5"><a href="#" class="icons"><i class="fe fe-user text-muted mr-1"></i> Ole Voyages</a></li>
-											<li class="mr-5"><a href="#" class="icons"><i class="fe fe-map-pin text-muted mr-1"></i> {{$voyageorganiser->ville->nom}}- {{$voyageorganiser->maxperssone}} Places</a></li>
+
+<li class="mr-5"><a href="#" class="icons"><i class="fe fe-user text-muted mr-1"></i> Olé Voyages</a></li>
+
+<li class="mr-5"><a href="#" class="icons"><i class="fe fe-map-pin text-muted mr-1"></i> {{ \App\Catalogue::corriger($voyageorganiser->ville?->nom) }}- {{$voyageorganiser->maxperssone}} Places</a></li>
 
 										</ul>
 										<div class="star-ratings start-ratings-main clearfix d-flex mr-5">
@@ -80,11 +82,11 @@ width: 425px !important;
 								<div class="product-slider">
 									<div id="carousel2" class="carousel slide" data-ride="carousel">
 										<div class="carousel-inner">
-											<div class="carousel-item active"><img class="imgtel"  src="{{asset("olevoyage/public/images/$voyageorganiser->bannerimage")}}" alt="img"> </div>
+											<div class="carousel-item active"><img class="imgtel"  src="{{$voyageorganiser->photo()}}" alt="{{ $voyageorganiser->photoAlt() }}"> </div>
 											<?php foreach ($voyageorganiser->images as $key => $value): ?>
 
 
-											<div class="carousel-item" ><img class="imgtel"  src="{{asset("olevoyage/public/images/$value->image")}}" alt="img"> </div>
+											<div class="carousel-item" ><img class="imgtel"  src="{{asset("images/$value->image")}}" alt="{{ $voyageorganiser->photoAlt($value->image) }}"> </div>
 															<?php endforeach; ?>
 										</div>
 
@@ -102,20 +104,20 @@ width: 425px !important;
 										<div id="thumbcarousel2" class="carousel slide product-slide-thumb" data-interval="false">
 											<div class="carousel-inner">
 												<div class="carousel-item active">
-													<div data-target="#carousel2" data-slide-to="0" class="thumb"><img src="{{asset("olevoyage/public/images/$voyageorganiser->bannerimage")}}" alt="img"></div>
+													<div data-target="#carousel2" data-slide-to="0" class="thumb"><img src="{{$voyageorganiser->photo()}}" alt="{{ $voyageorganiser->photoAlt() }}"></div>
                                 <?php $var=1 ?>
 														<?php foreach ($voyageorganiser->images as $key => $value): ?>
 
-													<div data-target="#carousel2" data-slide-to="{{$var++}}" class="thumb"><img src="{{asset("olevoyage/public/images/$value->image")}}" alt="img"></div>
+													<div data-target="#carousel2" data-slide-to="{{$var++}}" class="thumb"><img src="{{asset("images/$value->image")}}" alt="{{ $voyageorganiser->photoAlt($value->image) }}"></div>
 
 	                                 <?php endforeach; ?>
 												</div>
 												<div class="carousel-item ">
-													<div data-target="#carousel2" data-slide-to="0" class="thumb"><img src="{{asset("olevoyage/public/images/$voyageorganiser->bannerimage")}}" alt="img"></div>
+													<div data-target="#carousel2" data-slide-to="0" class="thumb"><img src="{{$voyageorganiser->photo()}}" alt="{{ $voyageorganiser->photoAlt() }}"></div>
 													<?php $var=1 ?>
 											<?php foreach ($voyageorganiser->images as $key => $value): ?>
 
-										<div data-target="#carousel2" data-slide-to="{{$var++}}" class="thumb"><img src="{{asset("olevoyage/public/images/$value->image")}}" alt="img"></div>
+										<div data-target="#carousel2" data-slide-to="{{$var++}}" class="thumb"><img src="{{asset("images/$value->image")}}" alt="{{ $voyageorganiser->photoAlt($value->image) }}"></div>
 
 														 <?php endforeach; ?>
 												</div>
@@ -138,27 +140,27 @@ width: 425px !important;
 								<div class="accordion table-responsive " id="accordionExample">
 									<div class="card table-responsive ">
 										<a href="#" class="fs-16 font-weight-semibold2 card-header bg-transparent" id="headingOne" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-										 Programme
+<h2 class="h5">Programme jour par jour</h2>
 										</a>
 										<div id="collapseOne" class=" table-responsive collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
 											<div class="card-body leading-normal-2">
 												
-											{!! $voyageorganiser->contenu !!}
+											{!! \App\Catalogue::programme($voyageorganiser->contenu) !!}
 
 
 												
 
-												<h4 class="card-title mt-6 mb-3 font-weight-semibold2">Contact Info</h4>
+												<h4 class="card-title mt-6 mb-3 font-weight-semibold2">Contact</h4>
 												<div class="item-user mt-3">
 													<div class="row">
 														<div class="col-md-4">
-															<h6 class="font-weight-normal"><span><i class="fe fe-mail mr-3 mb-2 d-inline-block"></i></span><a href="#" class="text-body">contact@olevoyages.ma</a></h6>
+															<h6 class="font-weight-normal"><span><i class="fe fe-mail mr-3 mb-2 d-inline-block"></i></span><a href="mailto:contact@olevoyages.ma" class="text-body">contact@olevoyages.ma</a></h6>
 														</div>
 														<div class="col-md-4">
 															<h6 class="font-weight-normal"><span><i class="fe fe-phone mr-3 mb-2 d-inline-block"></i></span>+212 0522 236 465</h6>
 														</div>
 														<div class="col-md-4">
-															<h6 class="font-weight-normal"><span><i class="fe fe-link mr-3 d-inline-block"></i></span><a href="#" class="text-secondary">https://olevoyages.ma/</a></h6>
+															<h6 class="font-weight-normal"><span><i class="fe fe-link mr-3 d-inline-block"></i></span><a href="#" class="text-secondary">https://www.olevoyages.ma/</a></h6>
 														</div>
 													</div>
 												</div>
@@ -166,36 +168,11 @@ width: 425px !important;
 										</div>
 									</div>
 
-									<div class="card">
-										<a href="#" class="fs-16 font-weight-semibold2 collapsed card-header bg-transparent" id="headingTwo" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
-											Dates disponible
-										</a>
-										<div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
-											<div class="card-body leading-normal-2">
-												<div class="table-responsive">
-													<table class="table row table-borderless w-100 m-0 text-nowrap">
-														<tbody class="col-lg-6 col-xl-6 p-0">
-															<?php foreach ($voyageorganiser->dates as $key => $value): ?>
-	                                                                                                                    
-															<tr>
-																<td class="px-0"><span class="font-weight-semibold">Date Debut :</span> {{$value->dateDebut}}</td>
-                                                                                                                              <td class="px-0"><span class="font-weight-semibold" style="padding-left: 50px">     </span>       </td>
-
-                                                                                                                                <td class="px-0"><span class="font-weight-semibold">Date Fin:</span> {{$value->dateFin}}</td>
-															</tr>
-																<?php endforeach; ?>
-
-														</tbody>
-														 
-													</table>
-												</div>
-											</div>
-										</div>
-									</div>
+<a class="card-header" href="#tablereservation">Dates disponibles</a>
 									@if(count($voyageorganiser->includeds) )
 									<div class="card">
 										<a href="#" class="fs-16 font-weight-semibold2 collapsed card-header bg-transparent" id="headingThree" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
-											Included / Excluded
+											<h2 class="h5">Inclus / non inclus</h2>
 										</a>
 										<div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
 											<div class="card-body leading-normal-2">
@@ -204,7 +181,7 @@ width: 425px !important;
 														<tbody class="col-lg-12 col-xl-6 p-0">
 																	<?php foreach ($voyageorganiser->includeds as $key => $value): ?>
 															<tr>
-																<td class="px-0"><i class="fe fe-check text-success d-inline-block bg-success-transparent mr-2"></i>{{$value->nom}}</td>
+																<td class="px-0"><i class="fe fe-check text-success d-inline-block bg-success-transparent mr-2"></i>{{ \App\Catalogue::corriger($value->nom) }}</td>
 															</tr>
                                          
                                            	<?php endforeach; ?>
@@ -235,7 +212,7 @@ width: 425px !important;
 														<tbody>
 																<?php foreach ($voyageorganiser->options as $key => $value): ?>
 															<tr>
-																<td class="font-weight-semibold">{{$value->nom}}</td>
+																<td class="font-weight-semibold">{{ \App\Catalogue::corriger($value->nom) }}</td>
 																<td class="font-weight-semibold">{{$value->prix}} DH</td>
 
 															</tr>
@@ -267,7 +244,7 @@ width: 425px !important;
 															<?php foreach ($voyageorganiser->tarifs as $key => $value): ?>
 
 															<tr>
-																<td class="font-weight-semibold">{{$value->nom}}</td>
+																<td class="font-weight-semibold">{{ \App\Catalogue::corriger($value->nom) }}</td>
 																<td class="font-weight-semibold">{{$value->prix}} DH</td>
 															</tr>
 															<?php endforeach; ?>
@@ -313,10 +290,11 @@ width: 425px !important;
 								</div>
 								<div class="card-footer">
 								<div class="icons">
-								<a id="programme" href="{{route('sejourpdf',['id'=>$voyageorganiser->id])}}" class="btn btn-primary px-5 facebook"><i class="fe fe-printer fs-16 leading-normal"></i>  Programme</a>
-<a href="https://www.facebook.com/sharer/sharer.php?u=http://olevoyages.ma/tour/{{$voyageorganiser->titre_url}}" target="_blank" rel="noopener" title="partage" class="btn btn-light icons"><i class="fa fa-facebook"></i></a>
+								@include('catalogue.reserver')
+<a id="programme"  href="{{route('sejourpdf',['id'=>$voyageorganiser->id])}}" class="btn btn-primary px-5 facebook"><i class="fe fe-printer fs-16 leading-normal"></i>  Programme</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https://www.olevoyages.ma{{$voyageorganiser->chemin()}}" target="_blank" rel="noopener" title="partage" class="btn btn-light icons"><i class="fa fa-facebook"></i></a>
   
-<a href="https://wa.me/?text=https://www.olevoyages.ma/tour/{{$voyageorganiser->titre_url}}" target="_blank" rel="noopener" title="partage" class="btn btn-light icons"><i class="fa fa-whatsapp"></i></a>
+<a href="https://wa.me/?text=https://www.olevoyages.ma{{$voyageorganiser->chemin()}}" target="_blank" rel="noopener" title="partage" class="btn btn-light icons"><i class="fa fa-whatsapp"></i></a>
 
 								</div>
 								
@@ -327,13 +305,7 @@ width: 425px !important;
 						<!--/Tours And Travels Overview-->
 
 
-						<!--/date-->
-
-
-
-
-
- <!-- pour mobil -->
+@include('catalogue.dates')
 
 
 						<h3 class="mt-6 mb-4 fs-20">VOYAGES SIMILAIRES</h3>
@@ -346,28 +318,28 @@ width: 425px !important;
 								<div class="item">
 									<div class="card mb-0 item-card2-card">
 										<div class="item-card2-img">
-											<a href="{{route('detail',['nom'=>$value->titre_url])}}" class="absolute-link2"></a>
-											<img style="height:200px" src="{{asset("olevoyage/public/images/$value->bannerimage")}}"  alt="img" class="cover-image">
+											<a href="{{$value->chemin()}}" class="absolute-link2"><span class="sr-only">{{ $value->titre }}</span></a>
+											<img style="height:200px" src="{{$value->photo()}}"  alt="{{ $value->photoAlt() }}" class="cover-image">
 											<div class="item-card7-overlaytext">
 													<h4 class="mb-0">{{$value->prix}} DH</h4>
 											</div>
 										</div>
 										<div class="item-card2-icons">
 											@if($value->paravion==1)
-											<a href="#" class="item-card2-icons-l bg-primary"> <i class="fa fa-plane"></i></a>
+											<a href="{{ $value->chemin() }}" aria-label="{{ $value->titre }}" class="item-card2-icons-l bg-primary"> <i class="fa fa-plane"></i></a>
 			                @endif
 			                @if($value->parcart==1)
-											<a href="#" class="item-card2-icons-l bg-primary"> <i class="fa fa-bus"></i></a>
+											<a href="{{ $value->chemin() }}" aria-label="{{ $value->titre }}" class="item-card2-icons-l bg-primary"> <i class="fa fa-bus"></i></a>
 			                @endif
 			                @if($value->parbateau==1)
-											<a href="#" class="item-card2-icons-l bg-primary"> <i class="fa fa-ship"></i></a>
+											<a href="{{ $value->chemin() }}" aria-label="{{ $value->titre }}" class="item-card2-icons-l bg-primary"> <i class="fa fa-ship"></i></a>
 			                @endif
 										</div>
 										<div class="card-body" style="height:200px">
 											<div class="item-card2">
 												<div class="item-card2-desc">
 													<div class="item-card2-text">
-														<a href="{{route('detail',['nom'=>$value->titre_url])}}" class="text-dark"><h4 class="font-weight-bold mb-3">{{$value->titre}}</h4></a>
+														<a href="{{$value->chemin()}}" class="text-dark"><h4 class="font-weight-bold mb-3">{{$value->titre}}</h4></a>
 													</div>
 												<p class="mb-0">{{$value->description}} </p>
 												</div>
@@ -375,7 +347,7 @@ width: 425px !important;
 										</div>
 										<div class="card-footer d-md-flex">
 											<ul class="d-flex mb-1">
-												<li class=""><a href="{{route('detail',['nom'=>$value->titre_url])}}" class="icons"><i class="fe fe-map-pin fs-14 text-muted mr-1"></i> {{$value->ville->nom}} - {{$value->mixperssone}} Places</a></li>
+												<li class=""><a href="{{$value->chemin()}}" class="icons"><i class="fe fe-map-pin fs-14 text-muted mr-1"></i> {{ \App\Catalogue::corriger($value->ville?->nom) }} - {{$value->maxperssone}} Places</a></li>
 
 											</ul>
 											<div class="item-card2-rating mb-0 ml-auto">
@@ -413,7 +385,7 @@ width: 425px !important;
 									</div>
 								</div>
 								<div class="text-center mt-2">
-									<a href="userprofile.html" class="text-dark text-center"><h4 class="mt-0 mb-1 font-weight-semibold2">Ole voyages</h4></a>
+									<a href="/qui-sommes-nous" class="text-dark text-center"><h4 class="mt-0 mb-1 font-weight-semibold2">Olé Voyages</h4></a>
 									<span class="text-muted mt-1"> <b>{{$voyageorganiser->titre}}</b></span>
 									
 								</div>
@@ -431,12 +403,12 @@ width: 425px !important;
 							<div class="tab-content border-0 bg-white">
 								<div class="tab-pane active" id="tab-contact">
 									<div class="card-body item-user">
-										<h4 class="mb-4">Contact Info</h4>
+										<h4 class="mb-4">Contact</h4>
 										<div>
-											<h6><span class="font-weight-semibold"><i class="fa fa-map mr-3 mb-2"></i></span><a href="#" class="text-body"> 30 Rue Bnou Zarara Maarif, Casablanca</a></h6>
-											<h6><span class="font-weight-semibold"><i class="fa fa-envelope mr-3 mb-2"></i></span><a href="#" class="text-body">  contact@olevoyages.ma</a></h6>
+											<h6><span class="font-weight-semibold"><i class="fa fa-map mr-3 mb-2"></i></span><a href="#" class="text-body"> 30 rue Asaad Bnou Zorara, Maârif, Casablanca</a></h6>
+											<h6><span class="font-weight-semibold"><i class="fa fa-envelope mr-3 mb-2"></i></span><a href="mailto:contact@olevoyages.ma" class="text-body">  contact@olevoyages.ma</a></h6>
 											<h6><span class="font-weight-semibold"><i class="fa fa-phone mr-3 mb-2"></i></span>+212 0522 236 465</h6>
-											<h6><span class="font-weight-semibold"><i class="fa fa-link mr-3 "></i></span><a href="https://olevoyages.ma/" target="_blank"  class="text-secondary">https://olevoyages.ma/</a></h6>
+											<h6><span class="font-weight-semibold"><i class="fa fa-link mr-3 "></i></span><a href="https://www.olevoyages.ma/" target="_blank"  class="text-secondary">https://www.olevoyages.ma/</a></h6>
 										</div>
                                                                                    <hr>
                                         <a style="width:100%" href="/reservationpack/{{$voyageorganiser->titre}}" class="btn btn-primary ">
@@ -444,42 +416,7 @@ width: 425px !important;
                                                                              Réserve</a>
 									</div>
 								</div>
-								<div class="tab-pane" id="tab-timings">
-									<div class="table-responsive card-body">
-										<table class="table table-bordered border-top mb-0 text-nowrap">
-											<tbody>
-												<tr>
-													<td>Canada Tour</td>
-													<td class="font-weight-semibold">18th Dec - 10th Jan</td>
-												</tr>
-												<tr>
-													<td>Europe Tour</td>
-													<td class="font-weight-semibold">10th Nov - 21st Dec</td>
-												</tr>
-												<tr>
-													<td>France Tour</td>
-													<td class="font-weight-semibold">15th Dec - 6th Feb</td>
-												</tr>
-												<tr>
-													<td>Sydney Tour</td>
-													<td class="font-weight-semibold">18th Nov - 21st Jan</td>
-												</tr>
-												<tr>
-													<td>Australia Tour</td>
-													<td class="font-weight-semibold">16th Sep - 10th Nov</td>
-												</tr>
-												<tr>
-													<td>USA Tour</td>
-													<td class="font-weight-semibold">5th Oct - 16th Dec</td>
-												</tr>
-												<tr>
-													<td>Italy Tour</td>
-													<td class="font-weight-semibold">14th Oct - 19th Nov</td>
-												</tr>
-											</tbody>
-										</table>
-									</div>
-								</div>
+
 
 							</div>
 						</div>
@@ -508,7 +445,7 @@ width: 425px !important;
 			<div class="modal-dialog" role="document">
 				<div class="modal-content">
 					<div class="modal-header">
-						<h5 class="modal-title" id="example-Modal3">repender</h5>
+						<h5 class="modal-title" id="example-Modal3">Répondre</h5>
 						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 							<span aria-hidden="true">&times;</span>
 						</button>
@@ -531,7 +468,7 @@ width: 425px !important;
 
 							</div>
 							<div class="form-group">
-								<label for="recipient-name" class="form-control-label">repender</label>
+								<label for="recipient-name" class="form-control-label">Répondre</label>
 								<textarea id="respense" class="form-control" name="repender" rows="4"   placeholder=" Enter Contenu" style="margin-top: 0px; margin-bottom: 0px; height: 98px;"></textarea>
 
 

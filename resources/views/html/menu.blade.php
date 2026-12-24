@@ -203,7 +203,7 @@ display: block !important;
 
 				<span class="smllogo">
 					<a href="/">
-						<img src="{{asset('assets/images/brand/logo.png')}}" style=" width:45% !important;" alt=""></a>
+						<img src="{{asset('assets/images/brand/logo.png')}}" style=" width:45% !important;" alt="Olé Voyages"></a>
 
 				</span>
 				<!-- <a  href="tel:0522236465" class="smllogo" style="float: inline-end;font-size: 33px"><i class="fa fa-phone mr-3 text-secondary"></i></a>
@@ -218,51 +218,15 @@ display: block !important;
 	<div class="horizontal-main  bg-dark-transparent clearfix py-lg-3">
 		<div class="horizontal-mainwrapper  clearfix" style="display: flex;justify-content: space-around;">
 			<div class="desktoplogo animate__animated animate__bounce" style="margin-top: -1%;height: 0px">
-				<a href="/"><img src="{{asset('assets/images/brand/logo.png')}}" style="height: 56px" alt=""></a>
+				<a href="/"><img src="{{asset('assets/images/brand/logo.png')}}" style="height: 56px" alt="Olé Voyages"></a>
 			</div>
 			<div class="desktoplogo-1 animate__animated animate__bounce">
-				<a href="/"><img src="{{asset('assets/images/brand/logo.png')}}" style="height: 57px;" alt=""></a>
+				<a href="/"><img src="{{asset('assets/images/brand/logo.png')}}" style="height: 57px;" alt="Olé Voyages"></a>
 			</div>
 			<!--Nav-->
 			<nav style="text-align: center" class="horizontalMenu clearfix d-md-flex">
 				<ul class="horizontalMenu-list">
-					<li class="cat "><a href="#">Nos Bons Plans<span class="fa fa-caret-down m-0"></span></a>
-						<ul class="sub-menu">
-							@foreach($pays as $value)
-							@if($value->nom !='Maroc')
-							<li><a href="{{route('listsejour',['nom'=>$value->nom])}}">{{$value->nom}}</a></li>
-							@endif
-
-							@endforeach
-
-
-						</ul>
-					</li>
-					<li class="cat "><a href="#">Votre Paradis Tropical<span class="fa fa-caret-down m-0"></span></a>
-						<ul class="sub-menu">
-							@foreach($pays as $value)
-							@if($value->nom !='Maroc')
-
-							<li><a href="{{route('voyagesalacarte',['nom'=>$value->nom])}}">{{$value->nom}}</a></li>
-							@endif
-							@endforeach
-
-						</ul>
-					</li>
-					<li class="cat ">
-						<a href="{{route('listsejourparhotel',['maroc'])}}">Nos Super Deals Au Maroc</a>
-					</li>
-
-					<!--<li class="cat "><a  href="{{route('listsejourparcategorie',['Croisière'])}}">Croisière </a>
-                            				 <li class="cat"><a  href="{{route('listsejourparcategorie',['Sansvisa'])}}">Voyages Sans Visa</a>-->
-
-					</li>
-			 	<!--	<li  class="cat"><a href="/CoupeduMonde" style='background-color: #f19321;color:#312d65 !important'> Coupe du Monde - 2026</a></li> -->
-					<li class="cat"><a href="/contact"> Contact </a></li>
-
-                
-
-
+@include('html.navigation')
 				</ul>
 
 

@@ -101,6 +101,8 @@
                                             <div class="form-group">
 												<label class="form-label" for="exampleInputPassword2">Prix</label>
 												<input  type="number" class="form-control" value="{{$sejour->prix}}"    name="prix" placeholder=" Enter url">
+<label class="mt-2">Acompte par personne (DH)
+<input type="number" min="0" name="acompte" class="form-control" value="{{ old('acompte',$sejour->acompte ?? '') }}"></label>
 											</div>
                                             <div class="form-group">
 												<label class="form-label" for="exampleInputPassword2">Promo</label>

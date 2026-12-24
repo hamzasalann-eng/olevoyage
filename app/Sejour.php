@@ -61,4 +61,43 @@ class Sejour extends Model
     {
         return $this->hasMany('App\Reservation')->orderBy('id','desc');
     }
+
+    public function chemin()
+    {
+        $slug = config('voyages.urls.'.$this->id);
+        return $slug ? '/'.$slug : '/tour/'.rawurlencode($this->titre_url ?: $this->id);
+    }
+
+    public function photo($width = 960)
+    {
+        $slug = config('voyages.urls.'.$this->id);
+        $webp = "/images/catalogue/$slug-$width.webp";
+        $original = $this->bannerimage ? public_path('images/'.$this->bannerimage) : null;
+        $alternative = config('photos.alternatives.'.$this->id);
+        if ($alternative && is_file(public_path('images/'.$alternative[0]))) {
+            $size = $original && is_file($original) ? @getimagesize($original) : false;
+            if (!$size || $size[0] < 800 || $size[0] <= $size[1]) {
+                return '/images/'.rawurlencode($alternative[0]);
+            }
+        }
+        if ($slug && is_file(public_path($webp)) && (!$original || !is_file($original)
+            || filemtime(public_path($webp)) >= filemtime($original))) {
+            return $webp;
+        }
+        if ($this->bannerimage && is_file(public_path('images/'.$this->bannerimage))) {
+            return '/images/'.rawurlencode($this->bannerimage);
+        }
+        return '/images/catalogue/voyages-europe-960.webp';
+    }
+
+    public function photoAlt($image = null)
+    {
+        $filename = $image ?: rawurldecode(basename($this->photo()));
+        $alternative = config('photos.alternatives.'.$this->id);
+        if ($alternative && $filename === $alternative[0]) {
+            return $alternative[1];
+        }
+
+        return config('photos.descriptions')[$filename] ?? Catalogue::corriger($this->titre);
+    }
 }

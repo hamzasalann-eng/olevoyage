@@ -92,21 +92,21 @@ $offres=Sejour::where('Categorie_id',3)->where('pays_id','<>',1)->orderBy('id','
     public function welcome()
     {
 
-          $voyageorganisers=Sejour::where('Categorie_id',1)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
+          $voyageorganisers=\App\Catalogue::voyages()->where('Categorie_id',1)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
 
             $hotel=Hotel::orderBy('updated_at','desc')->where('statut','public')->get();
-              $voyagealacarts=Sejour::where('Categorie_id',2)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
+              $voyagealacarts=\App\Catalogue::voyages()->where('Categorie_id',2)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
               $villes=Ville::all();
-              $packs=Sejour::where('Categorie_id',9)->orderBy('updated_at','desc')->where('pays_id',1)->where('statut','public')->where('top',1)->where('is_delete',0)->get();
+              $packs=\App\Catalogue::voyages()->where('Categorie_id',9)->orderBy('updated_at','desc')->where('pays_id',1)->where('statut','public')->where('top',1)->where('is_delete',0)->get();
 
-              $packsetranger=Sejour::where('Categorie_id',6)->where('pays_id','<>',1)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
+              $packsetranger=\App\Catalogue::voyages()->where('Categorie_id',6)->where('pays_id','<>',1)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
 
-              $aidelfitre=Sejour::where('Categorie_id',10)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
+              $aidelfitre=\App\Catalogue::voyages()->where('Categorie_id',10)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
               $catosm = Categorie::where('id', 10)->pluck('nom')->first();
 
 
 
-$offres=Sejour::where('Categorie_id',3)->where('pays_id','<>',1)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
+$offres=\App\Catalogue::voyages()->where('Categorie_id',3)->where('pays_id','<>',1)->orderBy('updated_at','desc')->where('statut','public')->where('top',1)->where('is_delete',0)->get();
 
 
         return view('welcome',compact('voyageorganisers','hotel','voyagealacarts','villes','packs','packsetranger','aidelfitre','offres','catosm'));
@@ -115,32 +115,7 @@ $offres=Sejour::where('Categorie_id',3)->where('pays_id','<>',1)->orderBy('updat
     }
     public function detail($nom)
     {
-
-      try{
-       $voyageorganiser=Sejour::where('id',$nom)->orWhere('titre_url',$nom)->where('is_delete',0)->first();
-      if($voyageorganiser->categorie_id==100)
-       {
-          $voyageorganisers=Sejour::where('Categorie_id',$voyageorganiser->categorie->id)->where('statut','public')->orderBy('id','desc')->get();
-        
-         $now = Carbon::now();
-        $datesystem=$now->format('Y-m-d');
-         return view(' sejour.detailparck',compact('voyageorganiser','voyageorganisers','datesystem'));
-
-       }
-       else
-       {
-            $voyageorganisers=Sejour::where('Categorie_id',$voyageorganiser->categorie->id)->where('is_delete',0)->where('statut','public')->orderBy('id','desc')->get();
-        
-         $now = Carbon::now();
-        $datesystem=$now->format('Y-m-d');
-         return view(' sejour.detail',compact('voyageorganiser','voyageorganisers','datesystem'));
-      }
-
-      
-   
-    }catch (\Exception $e){
-          return redirect('/');
-        }
+        return \App\Catalogue::detail($nom);
     }
 
 public function listsejour($nom)
@@ -149,7 +124,7 @@ public function listsejour($nom)
 
         
       $pays=Pays::where('nom',$nom)->first();
-      $sejours=Sejour::where('pays_id',$pays->id)->where('categorie_id',1)->where('statut','public')->where('is_delete',0)->orderBy('id','desc')->get();
+      $sejours=\App\Catalogue::voyages()->where('pays_id',$pays->id)->where('categorie_id',1)->where('statut','public')->where('is_delete',0)->orderBy('id','desc')->get();
       
       $categoriess=Categorie::all();
           }catch (\Exception $e){
@@ -164,7 +139,7 @@ public function listsejourvoyagesalacarte($nom)
 
         
       $pays=Pays::where('nom',$nom)->first();
-      $sejours=Sejour::where('pays_id',$pays->id)->where('categorie_id',6)->where('statut','public')->where('is_delete',0)->orderBy('id','desc')->get();
+      $sejours=\App\Catalogue::voyages()->where('pays_id',$pays->id)->where('categorie_id',6)->where('statut','public')->where('is_delete',0)->orderBy('id','desc')->get();
       
       $categoriess=Categorie::all();
           }catch (\Exception $e){
@@ -179,7 +154,7 @@ public function Voyagespromo($nom)
 
         
       $pays=Pays::where('nom',$nom)->first();
-      $sejours=Sejour::where('pays_id',$pays->id)->where('categorie_id',5)->where('statut','public')->where('is_delete',0)->orderBy('id','desc')->get();
+      $sejours=\App\Catalogue::voyages()->where('pays_id',$pays->id)->where('categorie_id',5)->where('statut','public')->where('is_delete',0)->orderBy('id','desc')->get();
       
       $categoriess=Categorie::all();
           }catch (\Exception $e){
@@ -198,12 +173,12 @@ public function Voyagespromo($nom)
          if($nom=='Sansvisa')
 {
   $categories=Categorie::where('nom',$nom)->first();
-    $sejours=Sejour::where('sans_visa',1)->where('statut','public')->where('statut','public')->orderBy('id','desc')->where('is_delete',0)->get();
+    $sejours=\App\Catalogue::voyages()->where('sans_visa',1)->where('statut','public')->where('statut','public')->orderBy('id','desc')->where('is_delete',0)->get();
 }
 else
 {
   $categories=Categorie::where('nom',$nom)->first();
-    $sejours=Sejour::where('Croisiere',1)->where('statut','public')->where('statut','public')->orderBy('id','desc')->where('is_delete',0)->get();
+    $sejours=\App\Catalogue::voyages()->where('Croisiere',1)->where('statut','public')->where('statut','public')->orderBy('id','desc')->where('is_delete',0)->get();
 }
        
 $categoriess=Categorie::all();
@@ -222,12 +197,12 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
          if($nom=='maroc')
 {
   $categories=Categorie::where('nom',$nom)->first();
-    $sejours=Sejour::where('categorie_id',9)->where('statut','public')->where('statut','public')->orderBy('id','desc')->where('is_delete',0)->where('pays_id','=',1)->get();
+    $sejours=\App\Catalogue::voyages()->where('categorie_id',9)->where('statut','public')->where('statut','public')->orderBy('id','desc')->where('is_delete',0)->where('pays_id','=',1)->get();
 }
 else
 {
   $categories=Categorie::where('nom',$nom)->first();
-   $sejours=Sejour::where('hotel',1)->where('statut','public')->where('statut','public')->orderBy('id','desc')->where('is_delete',0)->where('pays_id','<>',1)->get();
+   $sejours=\App\Catalogue::voyages()->where('hotel',1)->where('statut','public')->where('statut','public')->orderBy('id','desc')->where('is_delete',0)->where('pays_id','<>',1)->get();
 }
        
 $categoriess=Categorie::all();
@@ -253,14 +228,15 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
       if (Auth::guest())
       {
       
-        $sejour=Sejour::where('titre',$nom)->where('is_delete',0)->first();
+        $sejour=\App\Catalogue::voyages()->where('titre',$nom)->firstOrFail();
  
         $date=Sejourdate::where('sejour_id',$sejour->id)
         ->where('dateDebut',$datedebut)
         ->where('dateFin',$datefin)
+        ->where('dateDebut','>=',now('Africa/Casablanca')->toDateString())->whereColumn('dateFin','>=','dateDebut')
           ->where('statut',1)
        
-        ->first();
+        ->firstOrFail();
         $payment=Payment::all();
         $prixtriple=json_encode($date->Triple);
         
@@ -273,12 +249,13 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
        else{
      
       $user=User::where('id',(Auth::user()->id))->first();
-      $sejour=Sejour::where('titre',$nom)->where('is_delete',0)->first();
+      $sejour=\App\Catalogue::voyages()->where('titre',$nom)->firstOrFail();
       $date=Sejourdate::where('sejour_id',$sejour->id)
       ->where('dateDebut',$datedebut)
       ->where('dateFin',$datefin)
+        ->where('dateDebut','>=',now('Africa/Casablanca')->toDateString())->whereColumn('dateFin','>=','dateDebut')
     ->where('statut',1)
-      ->first();
+      ->firstOrFail();
       $payment=Payment::all();
       $prixtriple=json_encode($date->Triple);
       
@@ -292,7 +269,7 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
       if (Auth::guest())
       {
       
-        $sejour=Sejour::where('titre',$nom)->where('is_delete',0)->first();
+        $sejour=\App\Catalogue::voyages()->where('titre',$nom)->firstOrFail();
        
        
         
@@ -308,7 +285,7 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
        else{
      
       $user=User::where('id',(Auth::user()->id))->first();
-      $sejour=Sejour::where('titre',$nom)->where('is_delete',0)->first();
+      $sejour=\App\Catalogue::voyages()->where('titre',$nom)->firstOrFail();
       
       $payment=Payment::all();
      
@@ -335,7 +312,7 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
     }
      public function sejourpdf($id)
      {
-         $sejour=Sejour::where('id',$id)->first();
+         $sejour=\App\Catalogue::voyages()->where('id',$id)->first();
          $pdf =PDF::loadView('sejour.sejourpdf',['sejour'=>$sejour]);
 
           return $pdf->download('Programme '.$sejour->titre.'.pdf');
@@ -351,14 +328,14 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
         if ($request->pays) {
           
             if ($request->checkfilter == 1) {
-                $sejours = Sejour::where('ville_id', $request->pays)
+                $sejours = \App\Catalogue::voyages()->where('ville_id', $request->pays)
                     ->where('is_delete', 0)
                     ->where('statut', 'public')
                     ->get();
             }
 
             if ($request->checkfilter == 2) {
-                $sejours = Sejour::where('ville_id', $request->pays)
+                $sejours = \App\Catalogue::voyages()->where('ville_id', $request->pays)
                     ->where('hotel', 1)
                     ->where('is_delete', 0)
                     ->where('statut', 'public')
@@ -366,7 +343,7 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
             }
 
             if ($request->checkfilter == 3) {
-                $sejours = Sejour::where('ville_id', $request->pays)
+                $sejours = \App\Catalogue::voyages()->where('ville_id', $request->pays)
                     ->where('Croisiere', 1)
                     ->where('is_delete', 0)
                     ->where('statut', 'public')
@@ -379,14 +356,14 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
             }
 
             if ($request->checkfilter == 2) {
-                $sejours = Sejour::where('hotel', 1)
+                $sejours = \App\Catalogue::voyages()->where('hotel', 1)
                     ->where('is_delete', 0)
                     ->where('statut', 'public')
                     ->get();
             }
 
             if ($request->checkfilter == 3) {
-                $sejours = Sejour::where('Croisiere', 1)
+                $sejours = \App\Catalogue::voyages()->where('Croisiere', 1)
                     ->where('is_delete', 0)
                     ->where('statut', 'public')
                     ->get();
@@ -413,7 +390,7 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
         $cat=1;
         $categories=Categorie::where('id',$cat)->first();
       }
-      $sejours=Sejour::where('categorie_id',$cat)
+      $sejours=\App\Catalogue::voyages()->where('categorie_id',$cat)
       ->whereBetween(DB::raw('prix'), array($request->val1,$request->val2))->get();
       $categoriess=Categorie::all();
       
@@ -434,4 +411,4 @@ return view('listtourparcategorie',compact('categoriess','sejours'));
 
 
 }
-	
+

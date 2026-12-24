@@ -296,6 +296,9 @@ margin-top:-2%
 			</div>
 		
 
+@include('catalogue.engagements')
+@include('catalogue.croisieres')
+
 <!--Sectiontop-->
 
 <br>
@@ -310,16 +313,16 @@ margin-top:-2%
 
 
        <div class="row">
-              <?php foreach ($offres as $key => $value): ?>
+              <?php foreach ($offres->reject(fn ($sejour) => $sejour->Croisiere == 1 && $sejour->pays_id != 1) as $key => $value): ?>
 
                       <div style="padding-bottom:10px" class="col-xl-4 col-lg-3 col-md-6">
                            <div class="item">
 						<div class="card mb-0 item-card2-card">
 
-							<a href="{{route('detail',['nom'=>$value->id])}}" >
+							<a href="{{$value->chemin()}}" >
 
 							<div class="item-card2-img">
-								<img style="height:200px" src="public/images/{{$value->bannerimage}}" alt="img" class="cover-image">
+								<img style="height:200px" src="{{ $value->photo() }}" alt="{{ $value->photoAlt() }}" class="cover-image">
 								<div class="item-card7-overlaytext">
 									<h4 class="mb-0">{{$value->prix}} DH</h4>
 								</div>
@@ -347,7 +350,7 @@ margin-top:-2%
 								<div class="item-card2">
 									<div class="item-card2-desc">
 										<div class="item-card2-text">
-											<a href="{{route('detail',['nom'=>$value->id])}}" class="text-dark"><h4 class="font-weight-bold mb-3">{{$value->titre}}</h4></a>
+											<a href="{{$value->chemin()}}" class="text-dark"><h4 class="font-weight-bold mb-3">{{$value->titre}}</h4></a>
 										</div>
 
 										<p class="mb-0">{{$value->description}} </p>
@@ -356,7 +359,7 @@ margin-top:-2%
 							</div>
 							<div  class="card-footer d-flex">
 								<ul class="d-flex mb-1">
-									<li class=""><a href="{{route('detail',['nom'=>$value->id])}}" class="icons"><i class="fe fe-map-pin fs-14 text-muted mr-1"></i> {{$value->ville->nom}} - {{$value->maxperssone}} Places</a></li>
+									<li class=""><a href="{{$value->chemin()}}" class="icons"><i class="fe fe-map-pin fs-14 text-muted mr-1"></i> {{$value->ville->nom}} - {{$value->maxperssone}} Places</a></li>
 								</ul>
 								<div class="item-card2-rating mb-0 ml-auto">
 									<div class="star-ratings start-ratings-main clearfix d-inline-flex">
@@ -394,15 +397,14 @@ margin-top:-2%
 
 
        <div class="row">
-              <?php foreach ($voyageorganisers as $key => $value): ?>
+              <?php foreach ($voyageorganisers->reject(fn ($sejour) => $sejour->Croisiere == 1 && $sejour->pays_id != 1) as $key => $value): ?>
 
                       <div style="padding-bottom:10px" class="col-xl-4 col-lg-4 col-md-6">
                            <div class="item">
 						<div class="card mb-0 item-card2-card">
-							<a href="{{route('detail',['nom'=>$value->id])}}" >
+							<a href="{{$value->chemin()}}" >
 							<div class="item-card2-img">
-								 <img style="height:200px" src="public/images/{{$value->bannerimage}}" 
-								alt="img" class="cover-image"> 
+								 <img style="height:200px" src="{{ $value->photo() }}" alt="{{ $value->photoAlt() }}" class="cover-image"> 
 
 								 
 								<div class="item-card7-overlaytext">
@@ -427,7 +429,7 @@ margin-top:-2%
 								<div class="item-card2">
 									<div class="item-card2-desc">
 										<div class="item-card2-text">
-											<a href="{{route('detail',['nom'=>$value->id])}}" class="text-dark"><h4 class="font-weight-bold mb-3" style="font-family: 'Exo';font-size: 15px;" >{{$value->titre}}</h4></a>
+											<a href="{{$value->chemin()}}" class="text-dark"><h4 class="font-weight-bold mb-3" style="font-family: 'Exo';font-size: 15px;" >{{$value->titre}}</h4></a>
 										</div>
 
 										<p class="mb-0">{{$value->description}} </p>
@@ -436,7 +438,7 @@ margin-top:-2%
 							</div>
 							<div  class="card-footer d-flex">
 								<ul class="d-flex mb-1">
-									<li class=""><a href="{{route('detail',['nom'=>$value->id])}}" class="icons"><i class="fe fe-map-pin fs-14 text-muted mr-1"></i> {{$value->ville->nom}} - {{$value->maxperssone}} Places</a></li>
+									<li class=""><a href="{{$value->chemin()}}" class="icons"><i class="fe fe-map-pin fs-14 text-muted mr-1"></i> {{$value->ville->nom}} - {{$value->maxperssone}} Places</a></li>
 								</ul>
 								<div class="item-card2-rating mb-0 ml-auto">
 									<div class="star-ratings start-ratings-main clearfix d-inline-flex">
@@ -477,14 +479,14 @@ margin-top:-2%
     </div>
 <!-- <div class="row">
 							    
-							<?php foreach ($packsetranger as $key => $value): ?>
+							<?php foreach ($packsetranger->reject(fn ($sejour) => $sejour->Croisiere == 1 && $sejour->pays_id != 1) as $key => $value): ?>
 							
       <div style="padding-bottom:10px" class="col-xl-4 col-lg-3 col-md-6">
                            <div class="item">
 						<div class="card mb-0 item-card2-card">
-							<a href="{{route('detail',['nom'=>$value->id])}}" >
+							<a href="{{$value->chemin()}}" >
 							<div class="item-card2-img">
-								<img style="height:200px" src="public/images/{{$value->bannerimage}}" alt="img" class="cover-image">
+								<img style="height:200px" src="{{ $value->photo() }}" alt="{{ $value->photoAlt() }}" class="cover-image">
 
 								 
 								<div class="item-card7-overlaytext">
@@ -508,7 +510,7 @@ margin-top:-2%
 								<div class="item-card2">
 									<div class="item-card2-desc">
 										<div class="item-card2-text">
-											<a href="{{route('detail',['nom'=>$value->id])}}" class="text-dark"><h4 class="font-weight-bold mb-3">{{$value->titre}}</h4></a>
+											<a href="{{$value->chemin()}}" class="text-dark"><h4 class="font-weight-bold mb-3">{{$value->titre}}</h4></a>
 										</div>
 
 										<p class="mb-0">{{$value->description}} </p>
@@ -517,7 +519,7 @@ margin-top:-2%
 							</div>
 							<div  class="card-footer d-flex">
 								<ul class="d-flex mb-1">
-									<li class=""><a href="{{route('detail',['nom'=>$value->id])}}" class="icons"><i class="fe fe-map-pin fs-14 text-muted mr-1"></i>  <span>
+									<li class=""><a href="{{$value->chemin()}}" class="icons"><i class="fe fe-map-pin fs-14 text-muted mr-1"></i>  <span>
                       @if($value->jour==$value->nuit)
                           {{$value->jour}}J/N
                           @else
@@ -551,10 +553,10 @@ margin-top:-2%
 					<div id="myCarousel2" class="owl-carousel owl-carousel-icons">
 					<!-- Wrapper for carousel items -->
 
-	<?php foreach ($packsetranger as $key => $value): ?>
+	<?php foreach ($packsetranger->reject(fn ($sejour) => $sejour->Croisiere == 1 && $sejour->pays_id != 1) as $key => $value): ?>
 					<div class="item">
 						<div class="card mb-0 overflow-hidden">
-							<a href="{{route('detail',['nom'=>$value->id])}}" class="absolute-link2"></a>
+							<a href="{{$value->chemin()}}" class="absolute-link2"></a>
 							<div class="item-card7-imgs">
 								<div id="image-slider1" class="carousel" data-ride="carousel">
 									<div class="carousel-inner">
@@ -574,7 +576,7 @@ margin-top:-2%
 							<div class="card-body" style=" height:150px">
 								<div class="item-card7-desc">
 									<div class="item-card7-text d-flex">
-										<a href="{{route('detail',['nom'=>$value->id])}}" class="text-dark">
+										<a href="{{$value->chemin()}}" class="text-dark">
 											<h4 class="font-weight-semibold2 mb-0">{{$value->titre}}</h4>
 											
 										</a>
@@ -599,7 +601,7 @@ margin-top:-2%
 
 								<div class="footerimg d-flex mt-0 mb-0">
 									<div class="d-flex footerimg-l mb-0">
-										<a href="{{route('detail',['nom'=>$value->id])}}"   class="btn btn-primary"> Réserve </a>
+										<a href="{{$value->chemin()}}"   class="btn btn-primary"> Réserve </a>
 									</div>
 									
 									<div class="mt-2 footerimg-r ml-auto">
@@ -639,10 +641,10 @@ margin-top:-2%
 
 								<div class="col-xl-3 col-lg-3 col-md-6">
 		 <div style="height:250px;box-shadow: 1px 1px 3px 0px;" class="card cover-image  place-tour-card place-tour-card2 overflow-hidden" style="background: url(&quot;../../assets/images/thumbnails/thumb1.jpg&quot;) center center;">
-                    <img style="height:250px;" src="{{asset("public/images/$value->bannerimage")}}"alt="img"> 
+                    <img style="height:250px;" src="{{ $value->photo() }}" alt="{{ $value->photoAlt() }}"> 
 
                      
-		  <a class="absolute-link2" href="{{route('detail',['nom'=>$value->id])}}" ></a> 
+		  <a class="absolute-link2" href="{{$value->chemin()}}" ></a>
 		
 		    </div>
 			<div class="item-card2 p-5 mt-3 bg-white br-5" >
@@ -651,7 +653,7 @@ margin-top:-2%
 
 			  <div class="item-card2-text" style="height:50px"> 
 
-			  <a href="{{route('detail',['nom'=>$value->id])}}"  class="text-dark">
+			  <a href="{{$value->chemin()}}"  class="text-dark">
 			  <h4 class="font-weight-bold mb-2" style="font-size: 16px !important">{{$value->titre}}</h4></a>
 <br>
 			   </div>
@@ -699,14 +701,14 @@ margin-top:-2%
 
 
 
-			<?php foreach ($voyagealacarts as $key => $value): ?>
+			<?php foreach ($voyagealacarts->reject(fn ($sejour) => $sejour->Croisiere == 1 && $sejour->pays_id != 1) as $key => $value): ?>
 
 
 					<div class="item">
 						<div class="card mb-0 overflow-hidden">
-							<a href="{{route('detail',['nom'=>$value->titre_url])}}" class="absolute-link2"></a>
+							<a href="{{$value->chemin()}}" class="absolute-link2"></a>
 							<div class="item-card7-imgs">
-								<img src="public/images/{{$value->bannerimage}}" alt="img" class="cover-image">
+								<img src="{{ $value->photo() }}" alt="{{ $value->photoAlt() }}" class="cover-image">
 								<div class="item-card7-overlaytext">
 									<span class="text-white bg-success">{{$value->ville->nom}}</span>
 									<small class="text-white"><i class="fe fe-map-pin"></i> {{$value->ville->nom}} <i class="ml-3 fe fe-eye"></i> {{$value->maxperssone}}+ Tour Places </small>
@@ -758,84 +760,6 @@ margin-top:-2%
 		</section>
 		<!--/Section-->
 <!--Section-->
-<section class="about-1 cover-image sptb patter-image bg-background-pattern">
-  <div class="container content-text">
-    
-    <div class="row" style=" margin-left: 1px;" id="tablemobil" >
-                                                  <div class="col-xl-3 col-lg-4 col-md-6">
-                  <div class="item has-matchHeight">
-                      <div class="author">
-                          <img class="w-8 h-8 mb-4 text-center mx-auto" src="assets/images/brand/percentage1.png" alt="Meilleur Prix Garanti">
-                          <div class="author-meta">
-                              <h4>Meilleur Prix Garanti</h4>
-                                                                     <div class="star" style="color: #f19321">
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                              </div>
-                                                              </div>
-                      </div>
-                  </div>
-              </div>
-                                                  <div  class="col-xl-3 col-lg-4 col-md-6">
-                  <div class="item has-matchHeight">
-                      <div class="author">
-                          <img class="w-8 h-8 mb-4 text-center mx-auto" src="assets/images/brand/woman-with-headset.png"  alt="Service client à votre écoute">
-                          <div class="author-meta">
-                              <h4>Service client à votre écoute</h4>
-                                                                     <div class="star" style="color: #f19321">
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                              </div>
-                                                              </div>
-                      </div>
-                  </div>
-              </div>
-                                                  <div  style="padding-left: 3%;"  class="col-xl-3 col-lg-4 col-md-6">
-                  <div class="item has-matchHeight">
-                      <div class="author">
-                          <img class="w-8 h-8 mb-4 text-center mx-auto" src="assets/images/brand/football-medal-with-number-1.png"  alt="Pionnier du voyage organisé">
-                          <div class="author-meta">
-                              <h4>Pionnier du voyage organisé</h4>
-                                                                      <div class="star" style="color: #f19321">
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                              </div>
-                                                              </div>
-                      </div>
-                  </div>
-              </div>
-			  <div id="se" style="padding-left: 7%;" class="col-xl-3 col-lg-4 col-md-6">
-			  <div class="item has-matchHeight">
-                      <div class="author">
-                          <img class="w-8 h-8 mb-4 text-center mx-auto" src="assets/images/brand/svvv1.png"  alt="Pionnier du voyage organisé">
-                          <div class="author-meta">
-                              <h4>Paiement sécurisé</h4>
-                                                                     <div class="star" style="color: #f19321">
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                                      <i class="fa fa-star"></i>
-                                                                              </div>
-                                                              </div>
-                      </div>
-                  </div>
-
-			  </div>
-
-                      </div>
-  </div>
-</section>
-
 @include('html.footer',['categories'=>App\Categorie::all()])
 	<!--  Modal Popup -->
 	<div class="modal fade" id="gallery" tabindex="-1" role="dialog">

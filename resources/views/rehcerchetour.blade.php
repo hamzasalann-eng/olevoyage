@@ -319,81 +319,10 @@ margin-top:-2%
   <div class="container">
     <div class="section-title center-block text-center">
       <h1  class="heading-style text-secondary sp">Nos Bons Plans </h1>
-      <h1> Les destinations de Olé voyages  </h1>
-	 
-	
-      <p></p>
-    </div>
-
- @if($sejours->count()>0)
-       <div class="row">
-             
-				
-				<?php foreach ($sejours as $key => $value): ?>
-			
-
-                         <div style="padding-bottom:10px" class="col-xl-4 col-lg-3 col-md-6">
-                           <div class="item">
-						<div class="card mb-0 item-card2-card">
-							<a href="{{route('detail',['nom'=>$value->titre_url])}}" class="absolute-link2"></a>
-							<div class="item-card2-img">
-								<img style="height:250px" src="public/images/{{$value->bannerimage}}" alt="img" class="cover-image">
-								<div class="item-card7-overlaytext">
-									<h4 class="mb-0">{{$value->prix}} DH</h4>
-								</div>
-							</div>
-							<div class="item-card2-icons">
-                @if($value->paravion==1)
-								<a href="#" class="item-card2-icons-l bg-primary"> <i class="fa fa-plane"></i></a>
-                @endif
-                @if($value->parcart==1)
-								<a href="#" class="item-card2-icons-l bg-primary"> <i class="fa fa-bus"></i></a>
-                @endif
-                @if($value->parbateau==1)
-								<a href="#" class="item-card2-icons-l bg-primary"> <i class="fa fa-ship"></i></a>
-                @endif
-
-							</div>
-							<div class="card-body" style="height:150px">
-								<div class="item-card2">
-									<div class="item-card2-desc">
-										<div class="item-card2-text">
-											<a href="{{route('detail',['nom'=>$value->titre_url])}}" class="text-dark"><h4 class="font-weight-bold mb-3">{{$value->titre}}</h4></a>
-										</div>
-
-										<p class="mb-0">{{$value->description}} </p>
-									</div>
-								</div>
-							</div>
-							<div  class="card-footer d-flex">
-								<ul class="d-flex mb-1">
-									<li class=""><a href="{{route('detail',['nom'=>$value->titre_url])}}" class="icons"><i class="fe fe-map-pin fs-14 text-muted mr-1"></i> {{$value->ville->nom}} - {{$value->maxperssone}} Places</a></li>
-								</ul>
-								<div class="item-card2-rating mb-0 ml-auto">
-									<div class="star-ratings start-ratings-main clearfix d-inline-flex">
-                    <span>
-                      @if($value->jour==$value->nuit)
-                          {{$value->jour}}J/N
-                          @else
-                                            {{$value->jour}}J/{{$value->nuit}}N
-                                            @endif
-                                    </span>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-
-                         </div>
-						 <?php endforeach; ?>
-              
-    </div>
-      @else
-                      <h3 style="font-family: 'Exo';text-align: center"  style="color:red">Pour le moment, les séjours de cette catégorie n'existe pas </h3>
-
-                      @endif
+</div>
+@include('catalogue.cartes',['voyages'=>$sejours])
   </div>
 
 </section>
-<!--/Sectionolevoyage-->
+@include('html.footer',['categories'=>App\Categorie::all()])
         @endsection

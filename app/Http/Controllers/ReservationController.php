@@ -111,7 +111,7 @@ try{
  //      \Mail::to($reservation->email)->send(new \App\Mail\Mailreservation($reservation));
    $var='Il y a une nouvelle réservation sur le site d Ole Voyages.';
 \Mail::to('ole.event@gmail.com')->send(new \App\Mail\NewUserNotification($reservation->name,$reservation->telephone,$reservation->sejour->titre,$reservation->datedebut,$reservation->datefin));
-     return redirect('/resevation/payment/'.$reservation->id);
+     return redirect('/resevation/payment/'.$reservation->id)->with('lead_saved',true);
 
 
   }
@@ -214,7 +214,7 @@ else
      // \Mail::to($reservation->email)->send(new \App\Mail\Mailreservation($reservation));
    $var='Il y a une nouvelle réservation sur le site d Ole Voyages.';
 \Mail::to('ole.event@gmail.com')->send(new \App\Mail\NewUserNotification($reservation->name,$reservation->telephone,$reservation->sejour->titre,$reservation->datedebut,$reservation->datefin));
-    return redirect('/resevation/payment/'.$reservation->id);
+    return redirect('/resevation/payment/'.$reservation->id)->with('lead_saved',true);
       }
 
   }catch (\Exception $e) {

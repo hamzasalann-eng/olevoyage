@@ -100,6 +100,10 @@ class SejourController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'datesd.*' => 'required|date',
+            'datesf.*' => 'required|date|after_or_equal:datesd.*',
+        ]);
          
        $sejour=new Sejour();
         $sejour->titre=$request->titre;
@@ -121,6 +125,14 @@ class SejourController extends Controller
         $sejour->ville_id=$request->idville;
 
         $sejour->prix=$request->prix;
+        if ($request->has('acompte')) {
+            $request->validate(['acompte'=>'nullable|integer|min:0|max:9999999']);
+            if (\Illuminate\Support\Facades\Schema::hasColumn('sejours','acompte')) {
+                $sejour->acompte = $request->acompte;
+            } elseif ($request->filled('acompte')) {
+                abort(503,'Migration du catalogue requise pour les acomptes.');
+            }
+        }
         $sejour->promosion=$request->promo;
 
         $sejour->jour=$request->jour;
@@ -319,6 +331,10 @@ if($request->datesd)
      */
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'datesd.*' => 'required|date',
+            'datesf.*' => 'required|date|after_or_equal:datesd.*',
+        ]);
             try{
       $user=User::where('id',(Auth::user()->id))->first();
 
@@ -356,6 +372,14 @@ if($request->datesd)
         $sejour->ville_id=$request->idville;
 
         $sejour->prix=$request->prix;
+        if ($request->has('acompte')) {
+            $request->validate(['acompte'=>'nullable|integer|min:0|max:9999999']);
+            if (\Illuminate\Support\Facades\Schema::hasColumn('sejours','acompte')) {
+                $sejour->acompte = $request->acompte;
+            } elseif ($request->filled('acompte')) {
+                abort(503,'Migration du catalogue requise pour les acomptes.');
+            }
+        }
         $sejour->promosion=$request->promo;
 
         $sejour->jour=$request->jour;
@@ -660,6 +684,7 @@ $log->add_log('update ', 'sejour ', strval($sejour->id));
         }
 
          public function updatedate(Request $request){
+          $request->validate(['dated'=>'required|date','datef'=>'required|date|after_or_equal:dated']);
 
           $date=Sejourdate::whereId($request->iddate)->first();
           $date->dateDebut=$request->dated;

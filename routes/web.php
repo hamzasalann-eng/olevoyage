@@ -461,3 +461,4 @@ Route::get('can2025Match', function () {
     return view('can');
 });
 require __DIR__.'/auth.php';
+require __DIR__.'/catalogue.php';

@@ -123,7 +123,7 @@
                                           </select>
                                         </div> <a class="fs-13 leading-tight mt-1" href="#">Superb</a>
                                       </div>
-                                      <a href="{{route('detail',['nom'=>$value->titre_url])}}" class="text-dark"><h4 class="font-weight-semibold2 mt-0 mb-0 leading-normal">{{$value->titre}}</h4></a>
+                                      <a href="{{$value->chemin()}}" class="text-dark"><h4 class="font-weight-semibold2 mt-0 mb-0 leading-normal">{{$value->titre}}</h4></a>
                                     </div>
                                     <div class="ml-auto"><b class="text-secondary fs-30 leading-tight">{{$value->prix}} DH</b></div>
                                   </div>
@@ -174,7 +174,7 @@
                                           </select>
                                         </div> <a class="fs-13 leading-tight mt-1" href="#">Great Tour</a>
                                       </div>
-                                      <a href="{{route('detail',['nom'=>$value->titre_url])}}"class="text-dark"><h4 class="font-weight-semibold2 mt-0 mb-0 leading-normal">{{$value->titre}}</h4></a>
+                                      <a href="{{$value->chemin()}}"class="text-dark"><h4 class="font-weight-semibold2 mt-0 mb-0 leading-normal">{{$value->titre}}</h4></a>
                                     </div>
                                     <div class="ml-auto"><b class="text-secondary fs-30 leading-tight">{{$value->prix}} DH</b></div>
                                   </div>
